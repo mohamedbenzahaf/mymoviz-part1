@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { login, logout } from '../reducers/user';
 import { removeAllBookmark } from '../reducers/bookmarks';
+import { unhideArticles } from '../reducers/hiddenArticles';
 import styles from '../styles/Header.module.css';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faUser, faXmark } from '@fortawesome/free-solid-svg-icons';
+import { faUser, faXmark, faEye } from '@fortawesome/free-solid-svg-icons';
 import Moment from 'react-moment';
 import { Modal } from 'antd';
 import Link from 'next/link';
@@ -66,6 +67,11 @@ function Header() {
 		setIsModalVisible(!isModalVisible);
 	};
 
+	// Icône pour réafficher les articles masqués (visible connecté ou non)
+	const unhideIcon = (
+		<FontAwesomeIcon onClick={() => dispatch(unhideArticles())} className={styles.unhideIcon} icon={faEye} />
+	);
+
 	let modalContent;
 	if (!user.isConnected) {
 		modalContent = (
@@ -92,6 +98,7 @@ function Header() {
 			<div className={styles.logoutSection}>
 				<p>Welcome {user.username} / </p>
 				<button onClick={() => handleLogout()}>Logout</button>
+				{unhideIcon}
 			</div>
 		);
 	} else {
@@ -99,11 +106,13 @@ function Header() {
 			userSection =
 				<div className={styles.headerIcons}>
 					<FontAwesomeIcon onClick={showModal} className={styles.userSection} icon={faXmark} />
+					{unhideIcon}
 				</div>
 		} else {
 			userSection =
 				<div className={styles.headerIcons}>
 					<FontAwesomeIcon onClick={showModal} className={styles.userSection} icon={faUser} />
+					{unhideIcon}
 				</div>
 		}
 	}

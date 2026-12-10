@@ -23,6 +23,7 @@
 	justify-content: space-between;
 	align-items: center;
 	padding: 0px 30px 0px 30px;
+	box-sizing: border-box;
 }
 
 .linkContainer {
@@ -38,7 +39,6 @@
 
 .userSection {
 	font-size: 22px;
-	width: 12vw;
 	cursor: pointer;
 }
 
@@ -93,4 +93,14 @@
 	align-items: center;
 	justify-content: space-around;
 	width: 12vw;
+}
+
+.unhideIcon {
+	cursor: pointer;
+	margin-left: 20px;
+	font-size: 22px;
+}
+
+.unhideIcon:hover {
+	opacity: 0.6;
 }

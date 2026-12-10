@@ -1,9 +1,10 @@
 import { useDispatch, useSelector } from 'react-redux';
 import { addBookmark, removeBookmark } from '../reducers/bookmarks';
+import { hideArticle } from '../reducers/hiddenArticles';
 import Image from 'next/image';
 import styles from '../styles/Article.module.css';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faBookmark } from '@fortawesome/free-solid-svg-icons';
+import { faBookmark, faEyeSlash } from '@fortawesome/free-solid-svg-icons';
 
 function Article(props) {
 	const dispatch = useDispatch();
@@ -37,6 +38,9 @@ function Article(props) {
 			<div className={styles.articleHeader}>
 				<h3>{props.title}</h3>
 				<FontAwesomeIcon onClick={() => handleBookmarkClick()} icon={faBookmark} style={iconStyle} className={styles.bookmarkIcon} />
+				{!props.inBookmarks && (
+					<FontAwesomeIcon onClick={() => dispatch(hideArticle(props.title))} icon={faEyeSlash} className={styles.hideIcon} />
+				)}
 			</div>
 			<h4 style={{ textAlign: "right" }}>- {props.author}</h4>
 			<div className={styles.divider}></div>
