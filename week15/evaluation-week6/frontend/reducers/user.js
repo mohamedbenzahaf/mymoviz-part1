@@ -12,7 +12,8 @@ export const userSlice = createSlice({
 	initialState,
 	reducers: {
 		addUserInfosToStore: (state, action) => {
-			// Write your code here
+			state.value.username = action.payload.username;
+			state.value.token = action.payload.token;
 		},
 	},
 });

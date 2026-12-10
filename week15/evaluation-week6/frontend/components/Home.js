@@ -1,8 +1,11 @@
 import { useState } from 'react';
+import { useDispatch } from 'react-redux';
+import { addUserInfosToStore } from '../reducers/user';
 import styles from '../styles/Home.module.css';
 import UserInfos from './UserInfos';
 
 function Home() {
+	const dispatch = useDispatch();
 	const [usernameInput, setUsernameInput] = useState('');
 
 	const handleClick = () => {
@@ -15,7 +18,7 @@ function Home() {
 		})
 			.then(response => response.json())
 			.then(userData => {
-				// Write your code here
+				dispatch(addUserInfosToStore(userData.newUserInfos));
 
 				setUsernameInput('');
 			});
