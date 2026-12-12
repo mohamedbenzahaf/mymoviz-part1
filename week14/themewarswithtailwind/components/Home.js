@@ -7,7 +7,7 @@ import Card from './Card';
 import Form from './Form';
 
 function Home() {
-  const [isDark, setIsDark] = useState(false);
+  const [isDark, setIsDark] = useState(true);
   const [searchResult, setSearchResult] = useState([]);
 
   const handleSearch = async (searchText) => {
