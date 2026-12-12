@@ -1,20 +1,22 @@
+import { useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { addActivity } from '../reducers/activities';
 import Activity from './Activity';
 import styles from '../styles/Home.module.css';
 
 function Home() {
-  const activities = [
-    {
-      name: 'SPORT',
-      timer: 495,
-    },
-    {
-      name: 'WORK',
-      timer: 2074,
-    },
-  ];
+  const dispatch = useDispatch();
+  const activities = useSelector((state) => state.activities.value);
+  const [name, setName] = useState('');
 
-  const activitiesComponents = activities.map((data, i) => {
-    return <Activity key={i} name={data.name} timer={data.timer} />;
+  const handleAdd = () => {
+    if (!name.trim()) return;
+    dispatch(addActivity(name.trim()));
+    setName('');
+  };
+
+  const activitiesComponents = activities.map((data) => {
+    return <Activity key={data.id} {...data} />;
   });
 
   return (
@@ -25,8 +27,14 @@ function Home() {
             Time tracker
           </div>
           <div className={styles.addSection}>
-            <input type="text" placeholder="Activity name" id="activityName" />
-            <button id="add">Add activity</button>
+            <input
+              type="text"
+              placeholder="Activity name"
+              id="activityName"
+              onChange={(e) => setName(e.target.value)}
+              value={name}
+            />
+            <button id="add" onClick={handleAdd}>Add activity</button>
           </div>
         </div>
       </div>
