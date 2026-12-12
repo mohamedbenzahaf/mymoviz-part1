@@ -4,11 +4,15 @@ module.exports = {
     './pages/**/*.{js,jsx}',
     './components/**/*.{js,jsx}',
   ],
+  darkMode: 'class',
   theme: {
     extend: {
       backgroundImage: {
         'light': "url('/images/background-light.jpg')",
         'dark': "url('/images/background-dark.jpg')",
+      },
+      fontFamily: {
+        starjedi: ['Starjedi', 'sans-serif'],
       },
     },
   },

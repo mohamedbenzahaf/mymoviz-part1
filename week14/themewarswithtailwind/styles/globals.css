@@ -12,3 +12,8 @@ body {
 * {
   box-sizing: border-box;
 }
+
+@font-face {
+  font-family: 'Starjedi';
+  src: url('/fonts/Starjedi.ttf') format('truetype');
+}
