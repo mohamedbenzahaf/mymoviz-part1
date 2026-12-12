@@ -1,3 +1,4 @@
+// Theme Wars
 import { useState, useEffect } from 'react';
 import { useTheme } from 'next-themes';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
